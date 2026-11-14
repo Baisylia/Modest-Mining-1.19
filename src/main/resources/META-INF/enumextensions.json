@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "MODESTMINING_FORGE",
+      "constructor": "()V",
+      "parameters": []
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "MODESTMINING_FORGE_SEARCH",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "com/baisylia/modestmining/client/ModRecipeBookCategories",
+        "field": "FORGE_SEARCH_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "MODESTMINING_FORGE_EQUIPMENT",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "com/baisylia/modestmining/client/ModRecipeBookCategories",
+        "field": "FORGE_EQUIPMENT_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "MODESTMINING_FORGE_BUILDING",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "com/baisylia/modestmining/client/ModRecipeBookCategories",
+        "field": "FORGE_BUILDING_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "MODESTMINING_FORGE_MISC",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "com/baisylia/modestmining/client/ModRecipeBookCategories",
+        "field": "FORGE_MISC_PROXY"
+      }
+    }
+  ]
+}

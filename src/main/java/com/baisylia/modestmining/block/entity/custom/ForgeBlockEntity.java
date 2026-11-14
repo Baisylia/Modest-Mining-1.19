@@ -51,14 +51,12 @@ public class ForgeBlockEntity extends BlockEntity implements MenuProvider, World
     private int fuelAmount = 0;
     private int currentFuelTier = 0;
     private ItemStack activeFuel = ItemStack.EMPTY;
-    private AbstractForgeRecipe currentRecipe = null;
+    @Nullable
+    private RecipeHolder<AbstractForgeRecipe> currentRecipe = null;
     private final ItemStackHandler itemHandler = new ItemStackHandler(11) {
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
-            if (slot < 9) {
-                resetProgress();
-            }
         }
     };
     private final IItemHandlerModifiable[] sidedHandlers = new IItemHandlerModifiable[]{
@@ -111,6 +109,8 @@ public class ForgeBlockEntity extends BlockEntity implements MenuProvider, World
     }
 
     public static void tick(Level pLevel, BlockPos pPos, BlockState pState, ForgeBlockEntity pBlockEntity) {
+        if (pLevel.isClientSide) return;
+
         if (isFueled(pBlockEntity, pPos, pLevel)) {
             pBlockEntity.litTime--;
             if (pBlockEntity.litTime <= 0) {
@@ -121,34 +121,38 @@ public class ForgeBlockEntity extends BlockEntity implements MenuProvider, World
             pBlockEntity.litTime = 0;
         }
 
-        if (hasRecipe(pBlockEntity)) {
+        RecipeHolder<AbstractForgeRecipe> recipe = findCraftableRecipe(pBlockEntity, pLevel);
+        if (recipe == null) {
+            pBlockEntity.resetProgress();
+            return;
+        }
+
+        if (pBlockEntity.currentRecipe != null && !pBlockEntity.currentRecipe.id().equals(recipe.id())) {
+            pBlockEntity.resetProgress();
+        }
+        pBlockEntity.currentRecipe = recipe;
+        pBlockEntity.maxProgress = recipe.value().getCookTime();
+
+        if (startCraftIfFueled(pBlockEntity, pPos, pLevel, recipe.value())) {
             pBlockEntity.progress++;
             pBlockEntity.setChanged(pLevel, pPos, pState, true);
-            if (pBlockEntity.progress == pBlockEntity.maxProgress) {
+            if (pBlockEntity.progress >= pBlockEntity.maxProgress) {
                 craftItem(pBlockEntity);
             }
-        } else {
-            pBlockEntity.resetProgress();
         }
     }
 
-    private static boolean hasRecipe(ForgeBlockEntity entity) {
-        Level level = entity.level;
-        BlockPos pos = entity.getBlockPos();
-
+    @Nullable
+    private static RecipeHolder<AbstractForgeRecipe> findCraftableRecipe(ForgeBlockEntity entity, Level level) {
         SingleRecipeInputContainer input = new SingleRecipeInputContainer(entity.itemHandler);
         Optional<RecipeHolder<AbstractForgeRecipe>> recipeMatch = entity.quickCheck.getRecipeFor(input, level);
-
         if (recipeMatch.isPresent()) {
-            AbstractForgeRecipe recipe = recipeMatch.get().value();
-            ItemStack result = recipe.getResultItem(level.registryAccess());
+            ItemStack result = recipeMatch.get().value().getResultItem(level.registryAccess());
             if (canInsertAmountIntoOutputSlot(entity.itemHandler, result)) {
-                entity.currentRecipe = recipe;
-                return startCraftIfFueled(entity, pos, level, recipe);
+                return recipeMatch.get();
             }
         }
-
-        return false;
+        return null;
     }
 
     private static boolean canInsertAmountIntoOutputSlot(ItemStackHandler handler, ItemStack output) {
@@ -164,10 +168,8 @@ public class ForgeBlockEntity extends BlockEntity implements MenuProvider, World
 
     static boolean startCraftIfFueled(ForgeBlockEntity entity, BlockPos pos, Level level, AbstractForgeRecipe recipe) {
         if (!isFueled(entity, pos, level) || !recipe.fuelMatches(entity.activeFuel) || entity.currentFuelTier < recipe.getFuelTier()) {
-            if (!entity.burnFuel(recipe))
-                return false;
+            return entity.burnFuel(recipe);
         }
-        entity.maxProgress = recipe.getCookTime();
         return true;
     }
 
@@ -183,8 +185,8 @@ public class ForgeBlockEntity extends BlockEntity implements MenuProvider, World
     }
 
     private static void craftItem(ForgeBlockEntity entity) {
-        var currentRecipe = entity.currentRecipe;
-        if (currentRecipe != null) {
+        if (entity.currentRecipe != null) {
+            AbstractForgeRecipe currentRecipe = entity.currentRecipe.value();
             for (int i = 0; i < 9; ++i) {
                 ItemStack slotStack = entity.itemHandler.getStackInSlot(i);
                 if (slotStack.hasCraftingRemainingItem()) {

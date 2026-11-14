@@ -1,7 +1,8 @@
 ### Added
 
-- Added the `modestmining:correct_for_flint_tool` block tag, for blocks that the Flint Mattock can mine above the wooden tier.
+- Added recipe book support to the Forge, with its own Equipment, Building and Misc tabs. All forging recipes are unlocked automatically.
 
-### Changed
+### Fixed
 
-- The Flint Mattock can now mine copper and aluminium ores, raw copper and aluminium blocks and copper blocks.
+- Fixed the Forge resetting its crafting progress when more inputs were added mid-craft.
+- Fixed the Forge resetting its crafting progress when it ran out of fuel.

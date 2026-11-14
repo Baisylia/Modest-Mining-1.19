@@ -1,5 +1,6 @@
 package com.baisylia.modestmining.recipe;
 
+import com.baisylia.modestmining.block.ModBlocks;
 import com.baisylia.modestmining.block.entity.custom.ForgeBlockEntity;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -60,7 +61,17 @@ public abstract class AbstractForgeRecipe implements Recipe<ForgeBlockEntity.Sin
 
     @Override
     public boolean isSpecial() {
-        return true;
+        return false;
+    }
+
+    @Override
+    public boolean showNotification() {
+        return false;
+    }
+
+    @Override
+    public ItemStack getToastSymbol() {
+        return new ItemStack(ModBlocks.FORGE.get());
     }
 
     public boolean fuelMatches(ItemStack stack) {

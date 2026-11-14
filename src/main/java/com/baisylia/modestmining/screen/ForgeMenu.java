@@ -2,20 +2,29 @@ package com.baisylia.modestmining.screen;
 
 import com.baisylia.modestmining.block.ModBlocks;
 import com.baisylia.modestmining.block.entity.custom.ForgeBlockEntity;
+import com.baisylia.modestmining.recipe.AbstractForgeRecipe;
+import com.baisylia.modestmining.recipe.ModRecipeBookTypes;
 import com.baisylia.modestmining.screen.slot.ModFuelSlot;
 import com.baisylia.modestmining.screen.slot.ModResultSlot;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-public class ForgeMenu extends AbstractContainerMenu {
+public class ForgeMenu extends RecipeBookMenu<ForgeBlockEntity.SingleRecipeInputContainer, AbstractForgeRecipe> {
+
+    private static final int GRID_SLOTS = 9;
+    private static final int FUEL_SLOT = 9;
+    private static final int RESULT_SLOT = 10;
 
     private final ForgeBlockEntity blockEntity;
     private final Level level;
@@ -123,6 +132,70 @@ public class ForgeMenu extends AbstractContainerMenu {
     public boolean stillValid(Player pPlayer) {
         return stillValid(ContainerLevelAccess.create(level, blockEntity.getBlockPos()),
                 pPlayer, ModBlocks.FORGE.get());
+    }
+
+    public Slot getFuelSlot() {
+        return this.slots.get(FUEL_SLOT);
+    }
+
+    public Slot getResultSlot() {
+        return this.slots.get(RESULT_SLOT);
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public void handlePlacement(boolean placeAll, RecipeHolder<?> recipe, ServerPlayer player) {
+        if (!(recipe.value() instanceof AbstractForgeRecipe)) return;
+        new ForgeServerPlaceRecipe(this).recipeClicked(player, (RecipeHolder<AbstractForgeRecipe>) recipe, placeAll);
+    }
+
+    @Override
+    public void fillCraftSlotsStackedContents(StackedContents contents) {
+        for (int i = 0; i < GRID_SLOTS; i++) {
+            contents.accountSimpleStack(this.slots.get(i).getItem());
+        }
+    }
+
+    @Override
+    public void clearCraftingContent() {
+        for (int i = 0; i < GRID_SLOTS; i++) {
+            this.slots.get(i).set(ItemStack.EMPTY);
+        }
+    }
+
+    @Override
+    public boolean recipeMatches(RecipeHolder<AbstractForgeRecipe> recipe) {
+        return recipe.value().matches(new ForgeBlockEntity.SingleRecipeInputContainer(blockEntity.getItemHandler()), this.level);
+    }
+
+    @Override
+    public int getResultSlotIndex() {
+        return RESULT_SLOT;
+    }
+
+    @Override
+    public int getGridWidth() {
+        return 3;
+    }
+
+    @Override
+    public int getGridHeight() {
+        return 3;
+    }
+
+    @Override
+    public int getSize() {
+        return RESULT_SLOT + 1;
+    }
+
+    @Override
+    public RecipeBookType getRecipeBookType() {
+        return ModRecipeBookTypes.FORGE;
+    }
+
+    @Override
+    public boolean shouldMoveToInventory(int slotIndex) {
+        return slotIndex < GRID_SLOTS;
     }
 
 }

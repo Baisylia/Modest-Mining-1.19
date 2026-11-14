@@ -13,6 +13,7 @@ logoFile = "${mod_id}.png"
 authors = "${mod_author}"
 credits = "${credits}"
 description = '''${description}'''
+enumExtensions = "META-INF/enumextensions.json"
 
 [[dependencies.${ mod_id }]]
 modId = "neoforge"

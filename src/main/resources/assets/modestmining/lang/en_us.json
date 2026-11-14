@@ -142,6 +142,7 @@
   "block.modestmining.compact_amethyst_block": "Block of Amethyst",
   "block.modestmining.diamond_shard_block": "Diamond Block",
   "block.modestmining.forge": "Forge",
+  "gui.modestmining.recipebook.toggleRecipes.forgeable": "Showing Forgeable",
   "block.modestmining.millstone": "Millstone",
   "block.modestmining.shell": "Shell",
 
