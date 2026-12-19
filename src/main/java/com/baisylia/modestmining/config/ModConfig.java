@@ -58,6 +58,8 @@ public class ModConfig {
     public static final ModConfigSpec.BooleanValue GENERATE_CLAMS;
     public static final ModConfigSpec.BooleanValue GENERATE_METEORITE;
 
+    public static final ModConfigSpec.BooleanValue GENERATE_LEAD_GOLEMS;
+
     public static final ModConfigSpec.BooleanValue GENERATE_COPPER_SCREW_LOOT;
     public static final ModConfigSpec.DoubleValue COPPER_SCREW_LOOT_CHANCE;
 
@@ -81,6 +83,7 @@ public class ModConfig {
         GENERATE_SILVER_ORE = BUILDER.comment("Generate Silver Ore in the Overworld.").define("generate_silver_ore", true);
         GENERATE_CLAMS = BUILDER.comment("Generate Clams on Cold Ocean Floors.").define("generate_clams", true);
         GENERATE_METEORITE = BUILDER.comment("Generate Meteorites in the Overworld.").define("generate_meteorite", true);
+        GENERATE_LEAD_GOLEMS = BUILDER.comment("Generate Lead Golems guarding loot in Bastion Remnants.").define("generate_lead_golems", true);
         BUILDER.pop();
 
         BUILDER.push("loot");
@@ -180,6 +183,7 @@ public class ModConfig {
         registerCondition("generate_silver_ore", GENERATE_SILVER_ORE);
         registerCondition("generate_clams", GENERATE_CLAMS);
         registerCondition("generate_meteorite", GENERATE_METEORITE);
+        registerCondition("generate_lead_golems", GENERATE_LEAD_GOLEMS);
 
         registerCondition("generate_copper_screw_loot", GENERATE_COPPER_SCREW_LOOT);
 

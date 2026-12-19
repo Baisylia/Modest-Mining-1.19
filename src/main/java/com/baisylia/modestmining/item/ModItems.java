@@ -9,6 +9,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;
+import com.baisylia.modestmining.entity.ModEntityTypes;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.Nullable;
@@ -53,6 +55,9 @@ public class ModItems {
     public static final DeferredHolder<Item, Item> LEAD_NUGGET = ITEMS.register("lead_nugget", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> RAW_LEAD = ITEMS.register("raw_lead", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> LEAD_DUST = ITEMS.register("lead_dust", () -> new Item(new Item.Properties()));
+
+    public static final DeferredHolder<Item, Item> LEAD_GOLEM_SPAWN_EGG = ITEMS.register("lead_golem_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntityTypes.LEAD_GOLEM, 0x41365C, 0xF0CD57, new Item.Properties()));
     public static final DeferredHolder<Item, Item> SILVER_INGOT = ITEMS.register("silver_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> SILVER_NUGGET = ITEMS.register("silver_nugget", () -> new Item(new Item.Properties()));
     public static final DeferredHolder<Item, Item> RAW_SILVER = ITEMS.register("raw_silver", () -> new Item(new Item.Properties()));

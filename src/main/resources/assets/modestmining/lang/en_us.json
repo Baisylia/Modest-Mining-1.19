@@ -12,6 +12,7 @@
   "item.modestmining.lead_ingot": "Lead Ingot",
   "item.modestmining.lead_nugget": "Lead Nugget",
   "item.modestmining.lead_dust": "Lead Dust",
+  "item.modestmining.lead_golem_spawn_egg": "Lead Golem Spawn Egg",
   "item.modestmining.raw_lead": "Raw Lead",
   "item.modestmining.silver_ingot": "Silver Ingot",
   "item.modestmining.silver_nugget": "Silver Nugget",
@@ -159,6 +160,7 @@
   "tooltip.modestmining.millstone.powered": "Powered",
   "tooltip.modestmining.millstone.not_powered": "Not Powered",
 
+  "entity.modestmining.lead_golem": "Lead Golem",
   "entity.modestmining.thrown_javelin": "Thrown Javelin",
 
   "modestmining.subtitles.forge.crackle": "Forge crackles",
@@ -167,6 +169,12 @@
   "modestmining.subtitles.item.javelin.hit": "Javelin stabs",
   "modestmining.subtitles.item.javelin.return": "Javelin returns",
   "modestmining.subtitles.item.critical_pierce": "Critical pierce",
+  "modestmining.subtitles.entity.lead_golem.ambient": "Lead Golem grunts",
+  "modestmining.subtitles.entity.lead_golem.hurt": "Lead Golem hurts",
+  "modestmining.subtitles.entity.lead_golem.death": "Lead Golem dies",
+  "modestmining.subtitles.entity.lead_golem.step": "Lead Golem steps",
+  "modestmining.subtitles.entity.lead_golem.damage": "Lead Golem dents",
+  "modestmining.subtitles.entity.lead_golem.repair": "Lead Golem repaired",
 
   "config.modestmining.title": "Modest Mining Configuration",
 
@@ -251,6 +259,8 @@
   "config.modestmining.option.generate_clams.tooltip": "Generates Clams on Ocean Floors.",
   "config.modestmining.option.generate_meteorite": "Generate Meteorites",
   "config.modestmining.option.generate_meteorite.tooltip": "Generates Meteorites in the Overworld.",
+  "config.modestmining.option.generate_lead_golems": "Generate Lead Golems",
+  "config.modestmining.option.generate_lead_golems.tooltip": "Generates Lead Golems guarding loot in Bastion Remnants.",
 
   "config.modestmining.category.loot": "Loot Generation",
   "config.modestmining.option.generate_copper_screw_loot": "Generate Copper Screw Loot",

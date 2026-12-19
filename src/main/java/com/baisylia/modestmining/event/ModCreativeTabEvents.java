@@ -46,6 +46,10 @@ public class ModCreativeTabEvents {
             insertAfter(event, Items.AMETHYST_BLOCK,
                     ModBlocks.COMPACT_AMETHYST_BLOCK);
 
+        } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            insertAfter(event, Items.IRON_GOLEM_SPAWN_EGG,
+                    ModItems.LEAD_GOLEM_SPAWN_EGG);
+
         } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             insertAfter(event, Items.DEEPSLATE_COPPER_ORE,
                     ModBlocks.ALUMINIUM_ORE,

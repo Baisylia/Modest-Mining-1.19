@@ -36,6 +36,24 @@ public class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CRITICAL_PIERCE = SOUND_EVENTS.register("critical_pierce",
             () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ModestMining.MOD_ID, "item.critical_pierce")));
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAD_GOLEM_AMBIENT = SOUND_EVENTS.register("lead_golem_ambient",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ModestMining.MOD_ID, "entity.lead_golem.ambient")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAD_GOLEM_HURT = SOUND_EVENTS.register("lead_golem_hurt",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ModestMining.MOD_ID, "entity.lead_golem.hurt")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAD_GOLEM_DEATH = SOUND_EVENTS.register("lead_golem_death",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ModestMining.MOD_ID, "entity.lead_golem.death")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAD_GOLEM_STEP = SOUND_EVENTS.register("lead_golem_step",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ModestMining.MOD_ID, "entity.lead_golem.step")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAD_GOLEM_DAMAGE = SOUND_EVENTS.register("lead_golem_damage",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ModestMining.MOD_ID, "entity.lead_golem.damage")));
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> LEAD_GOLEM_REPAIR = SOUND_EVENTS.register("lead_golem_repair",
+            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(ModestMining.MOD_ID, "entity.lead_golem.repair")));
+
     public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);
     }

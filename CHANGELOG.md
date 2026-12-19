@@ -5,11 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-19
+
+### Added
+
+- Added the Lead Golem, a piggy bank inspired golem designed by @Crabbarition!
+    - Build one by placing a Carved Pumpkin on top of a Block of Lead.
+    - The player who built it can lead it around by holding a Lead Ingot. Otherwise it stays put.
+    - The player who built it can right-click it to store items in a 3x3 slot on its head.
+    - It has very high health and armour, is immune to fire, falling, and drowning, and cracks as it takes damage.
+    - Its builder can repair it with Lead Ingots.
+    - 1-2 ownerless Lead Golems generate in every Bastion Remnant, carrying bastion treasure loot.
+- Added the `generate_lead_golems` config option, and the `modestmining:has_lead_golems` structure tag for the
+  structures Lead Golems generate in.
+
 ## [1.5.0] - 2026-11-14
 
 ### Added
 
-- Added recipe book support to the Forge, with its own Equipment, Building and Misc tabs. All forging recipes are unlocked automatically.
+- Added recipe book support to the Forge, with its own Equipment, Building and Misc tabs. All forging recipes are
+  unlocked automatically.
 
 ### Fixed
 
@@ -20,7 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added the `modestmining:correct_for_flint_tool` block tag, for blocks that the Flint Mattock can mine above the wooden tier.
+- Added the `modestmining:correct_for_flint_tool` block tag, for blocks that the Flint Mattock can mine above the wooden
+  tier.
 
 ### Changed
 

@@ -6,6 +6,9 @@ import com.baisylia.modestmining.block.entity.ModBlockEntities;
 import com.baisylia.modestmining.block.renderer.MillstoneRenderer;
 import com.baisylia.modestmining.config.ModConfig;
 import com.baisylia.modestmining.entity.ModEntityTypes;
+import com.baisylia.modestmining.entity.custom.LeadGolemEntity;
+import com.baisylia.modestmining.entity.model.LeadGolemModel;
+import com.baisylia.modestmining.entity.renderer.LeadGolemRenderer;
 import com.baisylia.modestmining.entity.renderer.ThrownJavelinRenderer;
 import com.baisylia.modestmining.integration.ReliableRemoverCompat;
 import com.baisylia.modestmining.recipe.ModRecipes;
@@ -19,6 +22,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 
 import java.util.List;
@@ -37,6 +41,21 @@ public class ModEvents {
                 ModEntityTypes.THROWN_JAVELIN.get(),
                 ThrownJavelinRenderer::new
         );
+
+        event.registerEntityRenderer(
+                ModEntityTypes.LEAD_GOLEM.get(),
+                LeadGolemRenderer::new
+        );
+    }
+
+    @SubscribeEvent
+    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(LeadGolemModel.LAYER_LOCATION, LeadGolemModel::createBodyLayer);
+    }
+
+    @SubscribeEvent
+    public static void entityAttributeCreationEvent(EntityAttributeCreationEvent event) {
+        event.put(ModEntityTypes.LEAD_GOLEM.get(), LeadGolemEntity.createAttributes().build());
     }
 
     @SubscribeEvent

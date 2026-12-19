@@ -62,7 +62,8 @@ public class ClientConfigScreen {
                 .option(createBoolOption("generate_nether_lead_ore", true, ModConfig.GENERATE_NETHER_LEAD_ORE, ModConfig.GENERATE_NETHER_LEAD_ORE::set))
                 .option(createBoolOption("generate_silver_ore", true, ModConfig.GENERATE_SILVER_ORE, ModConfig.GENERATE_SILVER_ORE::set))
                 .option(createBoolOption("generate_clams", true, ModConfig.GENERATE_CLAMS, ModConfig.GENERATE_CLAMS::set))
-                .option(createBoolOption("generate_meteorite", true, ModConfig.GENERATE_METEORITE, ModConfig.GENERATE_METEORITE::set));
+                .option(createBoolOption("generate_meteorite", true, ModConfig.GENERATE_METEORITE, ModConfig.GENERATE_METEORITE::set))
+                .option(createBoolOption("generate_lead_golems", true, ModConfig.GENERATE_LEAD_GOLEMS, ModConfig.GENERATE_LEAD_GOLEMS::set));
 
         ConfigCategory.Builder loot = ConfigCategory.createBuilder()
                 .name(Component.translatable("config.modestmining.category.loot"))

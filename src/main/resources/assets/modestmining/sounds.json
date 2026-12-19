@@ -67,5 +67,50 @@
       "modestmining:critical_pierce2",
       "modestmining:critical_pierce3"
     ]
+  },
+  "entity.lead_golem.ambient": {
+    "subtitle": "modestmining.subtitles.entity.lead_golem.ambient",
+    "sounds": [
+      "modestmining:entity/lead_golem/ambient1",
+      "modestmining:entity/lead_golem/ambient2",
+      "modestmining:entity/lead_golem/ambient3",
+      "modestmining:entity/lead_golem/ambient4"
+    ]
+  },
+  "entity.lead_golem.hurt": {
+    "subtitle": "modestmining.subtitles.entity.lead_golem.hurt",
+    "sounds": [
+      "modestmining:entity/lead_golem/hurt1",
+      "modestmining:entity/lead_golem/hurt2",
+      "modestmining:entity/lead_golem/hurt3"
+    ]
+  },
+  "entity.lead_golem.death": {
+    "subtitle": "modestmining.subtitles.entity.lead_golem.death",
+    "sounds": [
+      "modestmining:entity/lead_golem/death"
+    ]
+  },
+  "entity.lead_golem.step": {
+    "subtitle": "modestmining.subtitles.entity.lead_golem.step",
+    "sounds": [
+      "modestmining:entity/lead_golem/step1",
+      "modestmining:entity/lead_golem/step2",
+      "modestmining:entity/lead_golem/step3",
+      "modestmining:entity/lead_golem/step4"
+    ]
+  },
+  "entity.lead_golem.damage": {
+    "subtitle": "modestmining.subtitles.entity.lead_golem.damage",
+    "sounds": [
+      "modestmining:entity/lead_golem/damage1",
+      "modestmining:entity/lead_golem/damage2"
+    ]
+  },
+  "entity.lead_golem.repair": {
+    "subtitle": "modestmining.subtitles.entity.lead_golem.repair",
+    "sounds": [
+      "modestmining:entity/lead_golem/repair"
+    ]
   }
 }
