@@ -1,53 +1,50 @@
 package com.baisylia.modestmining.entity.ai;
 
 import com.baisylia.modestmining.entity.custom.LeadGolemEntity;
-import com.baisylia.modestmining.item.ModItems;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
 
-public class LeadGolemTemptGoal extends Goal {
-    private static final double RANGE_SQR = 10.0 * 10.0;
+public class LeadGolemFollowOwnerGoal extends Goal {
+    private static final double START_DISTANCE_SQR = 5.0 * 5.0;
     private static final double STOP_DISTANCE_SQR = 2.5 * 2.5;
+    private static final int REPATH_INTERVAL = 10;
 
     private final LeadGolemEntity golem;
     private final double speedModifier;
     @Nullable
     private Player owner;
-    private int calmDown;
+    private int timeToRecalcPath;
 
-    public LeadGolemTemptGoal(LeadGolemEntity golem, double speedModifier) {
+    public LeadGolemFollowOwnerGoal(LeadGolemEntity golem, double speedModifier) {
         this.golem = golem;
         this.speedModifier = speedModifier;
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
-    private boolean isTempting(@Nullable Player player) {
+    private boolean shouldFollow(@Nullable Player player, double minDistanceSqr) {
         return player != null && player.isAlive() && !player.isSpectator()
-                && this.golem.distanceToSqr(player) < RANGE_SQR
-                && (player.getMainHandItem().is(ModItems.LEAD_INGOT.get()) || player.getOffhandItem().is(ModItems.LEAD_INGOT.get()));
+                && !this.golem.isPassenger() && !this.golem.mayBeLeashed()
+                && this.golem.distanceToSqr(player) > minDistanceSqr;
     }
 
     @Override
     public boolean canUse() {
-        if (this.calmDown > 0) {
-            this.calmDown--;
-            return false;
-        }
         this.owner = this.golem.getOwner();
-        return this.isTempting(this.owner);
+        return this.shouldFollow(this.owner, START_DISTANCE_SQR);
     }
 
     @Override
     public boolean canContinueToUse() {
-        return this.isTempting(this.owner);
+        this.owner = this.golem.getOwner();
+        return this.shouldFollow(this.owner, STOP_DISTANCE_SQR);
     }
 
     @Override
-    public boolean requiresUpdateEveryTick() {
-        return true;
+    public void start() {
+        this.timeToRecalcPath = 0;
     }
 
     @Override
@@ -56,9 +53,8 @@ public class LeadGolemTemptGoal extends Goal {
             return;
         }
         this.golem.getLookControl().setLookAt(this.owner, this.golem.getMaxHeadYRot() + 20, this.golem.getMaxHeadXRot());
-        if (this.golem.distanceToSqr(this.owner) < STOP_DISTANCE_SQR) {
-            this.golem.getNavigation().stop();
-        } else {
+        if (--this.timeToRecalcPath <= 0) {
+            this.timeToRecalcPath = this.adjustedTickDelay(REPATH_INTERVAL);
             this.golem.getNavigation().moveTo(this.owner, this.speedModifier);
         }
     }
@@ -67,6 +63,5 @@ public class LeadGolemTemptGoal extends Goal {
     public void stop() {
         this.owner = null;
         this.golem.getNavigation().stop();
-        this.calmDown = reducedTickDelay(20);
     }
 }

@@ -2,7 +2,7 @@ package com.baisylia.modestmining.entity.custom;
 
 import com.baisylia.modestmining.ModestMining;
 import com.baisylia.modestmining.entity.ai.LeadGolemFleeGoal;
-import com.baisylia.modestmining.entity.ai.LeadGolemTemptGoal;
+import com.baisylia.modestmining.entity.ai.LeadGolemFollowOwnerGoal;
 import com.baisylia.modestmining.item.ModItems;
 import com.baisylia.modestmining.sounds.ModSounds;
 import net.minecraft.core.BlockPos;
@@ -95,7 +95,7 @@ public class LeadGolemEntity extends AbstractGolem {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new LeadGolemFleeGoal(this, 1.6));
-        this.goalSelector.addGoal(2, new LeadGolemTemptGoal(this, 1.2));
+        this.goalSelector.addGoal(2, new LeadGolemFollowOwnerGoal(this, 1.2));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
     }
